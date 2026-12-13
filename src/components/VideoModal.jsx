@@ -50,7 +50,7 @@ export function VideoModal({ isOpen, onClose, videoSrc, title }) {
             {/* Header */}
             <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-900/90 rounded-xl sm:rounded-[calc(2rem-0.5rem)] mb-1.5 sm:mb-2 border border-zinc-800 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-brand-plum/20 text-brand-plum">
+                <div className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white">
                   <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current" />
                 </div>
                 <div className="min-w-0">

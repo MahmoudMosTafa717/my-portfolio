@@ -12,7 +12,7 @@ export const PROFILE_DATA = {
   stats: [
     { label: "Projects Built", value: "20+" },
     { label: "Technologies Used", value: "15+" },
-    { label: "Years of Learning", value: "4" },
+    { label: "Year of Experience", value: "1" },
     { label: "Certifications", value: "3" },
   ],
   contact: {
@@ -228,7 +228,7 @@ export const CERTIFICATES_DATA = [
     fallbackImage: "/images/Certificates/EF SET Certificate Listening and Reading.png",
     verificationUrl: null,
     credentialNote: "Verified Score: 85/100 · C2 Proficient (CEFR)",
-    badgeColor: "from-fuchsia-600 to-purple-600"
+    badgeColor: "from-zinc-900 to-zinc-700"
   },
   {
     id: 2,
@@ -241,6 +241,6 @@ export const CERTIFICATES_DATA = [
     fallbackImage: "/images/Certificates/SmallTalk English Speaking Level.png",
     verificationUrl: "https://app.smalltalk2.me/cert/f863efe3",
     credentialNote: "Verified Credential ID: f863efe3",
-    badgeColor: "from-blue-600 to-cyan-600"
+    badgeColor: "from-zinc-800 to-zinc-600"
   }
 ];

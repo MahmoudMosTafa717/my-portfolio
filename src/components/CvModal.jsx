@@ -58,7 +58,7 @@ export function CvModal({ isOpen, onClose }) {
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-white dark:bg-zinc-900 rounded-[calc(2rem-0.5rem)] mb-2 shadow-sm border border-zinc-200/60 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-plum/10 text-brand-plum dark:bg-brand-plum/20">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900/10 text-zinc-900 dark:bg-white/10 dark:text-white">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
@@ -106,7 +106,7 @@ export function CvModal({ isOpen, onClose }) {
             <div className="relative flex-1 w-full overflow-hidden rounded-[calc(2rem-0.5rem)] bg-zinc-900 shadow-inner">
               {isLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-900 text-zinc-400 z-10">
-                  <Loader2 className="h-8 w-8 animate-spin text-brand-plum" />
+                  <Loader2 className="h-8 w-8 animate-spin text-white" />
                   <p className="text-sm font-medium">Loading CV...</p>
                 </div>
               )}

@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/circle-logo.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; frame-src 'self' https://drive.google.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://api.emailjs.com;" />
+    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; frame-src 'self' https://drive.google.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://api.emailjs.com https://api.web3forms.com;" />
     
-    <!-- Preload Critical Self-Hosted Fonts -->
-    <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-    <link rel="preload" href="/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <!-- Preload Above-the-Fold Portrait -->
+    <link rel="preload" as="image" type="image/webp" href="/images/Me/portrait-cutout-mobile.webp" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/images/Me/portrait-cutout.webp" media="(min-width: 1024px)" fetchpriority="high" />
     
     <!-- Primary Meta Tags -->
     <title>Mahmoud Mostafa Saber | Full-Stack Software Engineer</title>
@@ -51,7 +52,7 @@
     }
     </script>
   </head>
-  <body class="antialiased selection:bg-fuchsia-500/30 transition-colors duration-500">
+  <body class="antialiased selection:bg-zinc-900/15 dark:selection:bg-white/20 transition-colors duration-500">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>

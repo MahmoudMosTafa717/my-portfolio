@@ -8,6 +8,8 @@
 
 # testing
 /coverage
+/.lighthouseci
+/public/images/Me/*.jpeg
 
 # production
 /build

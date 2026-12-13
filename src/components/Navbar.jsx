@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from './ThemeToggle';
+import { Magnetic } from './ui/Magnetic';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE_DATA } from '../data/portfolioData';
 
@@ -45,73 +45,31 @@ export function Navbar() {
     } else {
       document.body.style.overflow = 'unset';
     }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isOpen]);
-
-  const navVariants = {
-    hidden: { y: -20, opacity: 0 },
-    visible: { 
-      y: 0, 
-      opacity: 1,
-      transition: { 
-        duration: 0.5, 
-        ease: [0.23, 1, 0.32, 1] 
-      }
-    }
-  };
-
-  const mobileMenuVariants = {
-    closed: { 
-      opacity: 0, 
-      y: "-100%",
-      transition: {
-        duration: 0.6,
-        ease: [0.23, 1, 0.32, 1],
-        when: "afterChildren",
-        staggerChildren: 0.05,
-        staggerDirection: -1
-      }
-    },
-    open: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: [0.23, 1, 0.32, 1],
-        staggerChildren: 0.1,
-        delayChildren: 0.2
-      }
-    }
-  };
-
-  const mobileLinkVariants = {
-    closed: { 
-      opacity: 0, 
-      y: 20,
-      transition: { duration: 0.3, ease: [0.23, 1, 0.32, 1] }
-    },
-    open: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] }
-    }
-  };
 
   return (
     <>
-      <motion.nav
-        initial="hidden"
-        animate="visible"
-        variants={navVariants}
-        className={`fixed left-0 right-0 top-6 z-50 mx-auto w-max transition-all duration-500 ${
+      <nav
+        className={`fixed left-0 right-0 top-4 z-50 mx-auto w-max overflow-visible transition-all duration-500 ${
           scrolled ? 'scale-95' : 'scale-100'
         }`}
       >
         {/* Floating Glass Pill */}
-        <div className="flex items-center gap-8 rounded-full border border-zinc-200 bg-white/70 px-6 py-3 shadow-2xl backdrop-blur-md dark:bg-zinc-950/40 dark:border-white/10 transition-colors duration-500">
+        <div className="flex items-center gap-5 sm:gap-7 overflow-visible rounded-full border border-zinc-200 bg-white/95 md:bg-white/70 px-5 py-2 shadow-2xl md:backdrop-blur-md dark:bg-zinc-950/95 md:dark:bg-zinc-950/40 dark:border-white/10 transition-colors duration-500">
           
-          <a href="#home" aria-label="Home" className="text-xl font-bold tracking-tighter text-zinc-900 dark:text-white transition-colors duration-500">
-            M<span className="text-gradient">.</span>
-          </a>
+          <Magnetic strength={0.25}>
+            <a
+              href="#home"
+              aria-label="M. Home"
+              data-cursor="Top"
+              className="text-lg font-bold tracking-tighter text-zinc-900 dark:text-white transition-colors duration-500"
+            >
+              M<span className="text-gradient">.</span>
+            </a>
+          </Magnetic>
 
           {/* Desktop Links */}
           <div className="hidden items-center gap-6 md:flex relative">
@@ -128,92 +86,113 @@ export function Navbar() {
                   }`}
                 >
                   {link.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeIndicator"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand-plum rounded-full"
-                      transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-1 left-0 right-0 h-0.5 origin-center rounded-full bg-zinc-900 dark:bg-white transition-all duration-300 ease-[var(--ease-ui)] ${
+                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                    }`}
+                  />
                 </a>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3.5 overflow-visible">
             <ThemeToggle />
             
-            <a 
-              href="#connect" 
-              className="hidden md:flex items-center justify-center rounded-full bg-zinc-900 px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-            >
-              Let's Talk
-            </a>
+            <div className="hidden md:block">
+              <Magnetic strength={0.25}>
+                <a
+                  href="#connect"
+                  data-cursor="Say Hi"
+                  className="flex items-center justify-center rounded-full bg-zinc-900 px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                >
+                  Let's Talk
+                </a>
+              </Magnetic>
+            </div>
 
             {/* Hamburger Morph */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="relative z-50 flex h-8 w-8 cursor-pointer flex-col items-center justify-center gap-[5px] md:hidden"
               aria-label="Toggle Menu"
+              aria-expanded={isOpen}
             >
-              <motion.span
-                animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                className="block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-colors duration-500"
+              <span
+                className={`block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-all duration-300 ease-[var(--ease-ui)] ${
+                  isOpen ? 'translate-y-[7px] rotate-45' : ''
+                }`}
               />
-              <motion.span
-                animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                className="block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-colors duration-500"
+              <span
+                className={`block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-all duration-300 ease-[var(--ease-ui)] ${
+                  isOpen ? 'opacity-0' : 'opacity-100'
+                }`}
               />
-              <motion.span
-                animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                className="block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-colors duration-500"
+              <span
+                className={`block h-[2px] w-5 bg-zinc-900 dark:bg-white transition-all duration-300 ease-[var(--ease-ui)] ${
+                  isOpen ? '-translate-y-[7px] -rotate-45' : ''
+                }`}
               />
             </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Massive Screen-filling Overlay for Mobile */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial="closed"
-            animate="open"
-            exit="closed"
-            variants={mobileMenuVariants}
-            className="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col justify-center bg-zinc-100/95 px-6 backdrop-blur-3xl dark:bg-zinc-950/95 transition-colors duration-500"
-          >
-            <div className="flex flex-col gap-8 text-center">
-              {NAV_LINKS.map((link) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  variants={mobileLinkVariants}
-                  onClick={() => setIsOpen(false)}
-                  className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white transition-colors duration-500"
-                >
-                  {link.name}
-                </motion.a>
-              ))}
-              
-              <motion.div variants={mobileLinkVariants} className="mt-8 flex justify-center gap-6">
-                <a href={PROFILE_DATA.contact.github} target="_blank" rel="noreferrer" className="btn-icon-wrapper w-12 h-12" aria-label="GitHub Profile">
-                  <Github className="h-6 w-6 text-zinc-900 dark:text-white" aria-hidden="true" />
-                </a>
-                <a href={PROFILE_DATA.contact.linkedin} target="_blank" rel="noreferrer" className="btn-icon-wrapper w-12 h-12" aria-label="LinkedIn Profile">
-                  <Linkedin className="h-6 w-6 text-zinc-900 dark:text-white" aria-hidden="true" />
-                </a>
-                <a href={`mailto:${PROFILE_DATA.contact.email}`} className="btn-icon-wrapper w-12 h-12" aria-label="Send Email">
-                  <Mail className="h-6 w-6 text-zinc-900 dark:text-white" aria-hidden="true" />
-                </a>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        aria-hidden={!isOpen}
+        className={`fixed inset-0 z-40 flex h-[100dvh] w-full flex-col justify-center bg-zinc-100/95 px-6 md:backdrop-blur-3xl dark:bg-zinc-950/95 transition-all duration-500 ease-[var(--ease-ui)] md:hidden ${
+          isOpen
+            ? 'translate-y-0 opacity-100 pointer-events-auto'
+            : '-translate-y-full opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col gap-8 text-center">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              tabIndex={isOpen ? undefined : -1}
+              onClick={() => setIsOpen(false)}
+              className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white transition-colors duration-500"
+            >
+              {link.name}
+            </a>
+          ))}
+
+          <div className="mt-8 flex justify-center gap-6">
+            <a
+              href={PROFILE_DATA.contact.github}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={isOpen ? undefined : -1}
+              className="btn-icon-wrapper w-12 h-12"
+              aria-label="GitHub Profile"
+            >
+              <Github className="h-6 w-6 text-[#181717] dark:text-white" aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE_DATA.contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={isOpen ? undefined : -1}
+              className="btn-icon-wrapper w-12 h-12"
+              aria-label="LinkedIn Profile"
+            >
+              <Linkedin className="h-6 w-6 text-[#0A66C2]" aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${PROFILE_DATA.contact.email}`}
+              tabIndex={isOpen ? undefined : -1}
+              className="btn-icon-wrapper w-12 h-12"
+              aria-label="Send Email"
+            >
+              <Mail className="h-6 w-6 text-[#EA4335]" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
