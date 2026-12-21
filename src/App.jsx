@@ -6,13 +6,15 @@ import { CustomCursor } from './components/CustomCursor';
 import { SmoothScrollProvider } from './components/SmoothScrollProvider';
 import { IntroCurtain, shouldSkipIntro } from './components/IntroCurtain';
 import { DeferredSection } from './components/ui/DeferredSection';
+import { SeasonProvider } from './seasons';
 
 // Lazy load components that are below the fold
 const About = React.lazy(() => import('./components/About').then(module => ({ default: module.About })));
 const Skills = React.lazy(() => import('./components/Skills').then(module => ({ default: module.Skills })));
 const Projects = React.lazy(() => import('./components/Projects').then(module => ({ default: module.Projects })));
 const Experience = React.lazy(() => import('./components/Experience').then(module => ({ default: module.Experience })));
-const Certificates = React.lazy(() => import('./components/Certificates').then(module => ({ default: module.Certificates })));
+// Hidden for now; uncomment alongside Certificates section in App.jsx & Navbar.jsx to restore
+// const Certificates = React.lazy(() => import('./components/Certificates').then(module => ({ default: module.Certificates })));
 const Contact = React.lazy(() => import('./components/Contact').then(module => ({ default: module.Contact })));
 const Footer = React.lazy(() => import('./components/Footer').then(module => ({ default: module.Footer })));
 
@@ -21,7 +23,8 @@ function App() {
   const handleIntroComplete = useCallback(() => setIntroComplete(true), []);
 
   return (
-    <SmoothScrollProvider>
+    <SeasonProvider>
+      <SmoothScrollProvider>
       <IntroCurtain onComplete={handleIntroComplete} />
       <div className="relative min-h-screen w-full overflow-x-clip">
         <CustomCursor />
@@ -57,9 +60,10 @@ function App() {
           <DeferredSection minHeight="520px" rootMargin="300px 0px">
             <Experience />
           </DeferredSection>
-          <DeferredSection minHeight="480px" rootMargin="300px 0px">
+          {/* Licenses & Certifications section hidden for now */}
+          {/* <DeferredSection minHeight="480px" rootMargin="300px 0px">
             <Certificates />
-          </DeferredSection>
+          </DeferredSection> */}
           <DeferredSection minHeight="420px" rootMargin="300px 0px">
             <Contact />
           </DeferredSection>
@@ -69,6 +73,7 @@ function App() {
         </DeferredSection>
       </div>
     </SmoothScrollProvider>
+    </SeasonProvider>
   );
 }
 

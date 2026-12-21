@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedin, FaPhone } from 'react-icons/fa6';
 import { SiGmail } from 'react-icons/si';
 import { PROFILE_DATA } from '../data/portfolioData';
 import { Magnetic } from './ui/Magnetic';
+import { SeasonalFooterLayer, useSeason } from '../seasons';
 
 function SocialLink({
   href,
@@ -41,9 +42,13 @@ function SocialLink({
 }
 
 export function Footer() {
+  const { effects } = useSeason();
+  const seasonPadding = effects?.footerPaddingClass || 'py-6';
+
   return (
-    <footer className="relative w-full border-t border-zinc-200 bg-zinc-50 py-6 dark:border-white/10 dark:bg-zinc-950 transition-colors duration-500">
-      <div className="container mx-auto px-4 md:px-6">
+    <footer className={`relative w-full overflow-x-clip border-t border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-zinc-950 transition-colors duration-500 ${seasonPadding}`}>
+      <SeasonalFooterLayer />
+      <div className="container relative z-10 mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           
           {/* Left: Logo */}
